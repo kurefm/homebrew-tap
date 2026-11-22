@@ -11,6 +11,7 @@ Or `brew tap kurefm/tap` and then `brew install <formula>`.
 - [REA](https://github.com/morluto/rea): `brew install kurefm/tap/rea`
 - [Ghidra 12.1](https://github.com/NationalSecurityAgency/ghidra): `brew install kurefm/tap/ghidra@12.1`
 - [jadx-headless-mcp](https://github.com/1013503897/jadx-headless-mcp): `brew install kurefm/tap/jadx-headless-mcp`
+- [WPS 365 CLI](https://github.com/wps365-open/cli): `brew install kurefm/tap/wps365-cli`
 
 Installing REA 6.9.0 also installs Homebrew's `ghidra` and this tap's
 `jadx-headless-mcp`. REA accepts Ghidra 12.2 as a compatible build.
@@ -29,6 +30,15 @@ REA 6.9.0 requires Node.js `^22.23.4 || ^24.22.1 || >=26.12.1`.
 the current `ghidra` formula. Homebrew uses this tap's bottles when a matching
 published bottle is configured; otherwise it builds from source. Use
 `brew install --build-from-source kurefm/tap/ghidra@12.1` to compile explicitly.
+
+## WPS 365 CLI
+
+```sh
+brew install kurefm/tap/wps365-cli
+```
+
+Installs the official prebuilt binary for macOS or Linux on ARM64 or x86_64,
+with SHA-256 verification. Use `brew upgrade kurefm/tap/wps365-cli` for updates.
 
 ## Building and publishing bottles
 
