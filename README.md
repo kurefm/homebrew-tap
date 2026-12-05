@@ -12,8 +12,10 @@ Or `brew tap kurefm/tap` and then `brew install <formula>`.
 - [Ghidra 12.1](https://github.com/NationalSecurityAgency/ghidra): `brew install kurefm/tap/ghidra@12.1`
 - [jadx-headless-mcp](https://github.com/1013503897/jadx-headless-mcp): `brew install kurefm/tap/jadx-headless-mcp`
 - [WPS 365 CLI](https://github.com/wps365-open/cli): `brew install kurefm/tap/wps365-cli`
+- [NeMo-Speech.cpp](https://github.com/NVIDIA/NeMo-Speech.cpp): `brew install kurefm/tap/nemo-speech`
+- [CPA Usage Keeper](https://github.com/Willxup/cpa-usage-keeper): `brew install kurefm/tap/cpa-usage-keeper`
 
-Installing REA 6.9.0 also installs Homebrew's `ghidra` and this tap's
+Installing REA 7.0.0 also installs Homebrew's `ghidra` and this tap's
 `jadx-headless-mcp`. REA accepts Ghidra 12.2 as a compatible build.
 
 ```sh
@@ -24,7 +26,7 @@ The `rea` and `rea-agents` launchers set `GHIDRA_INSTALL_DIR`, `REA_JADX_MCP_JAR
 and `JAVA_HOME` to the installed backends and JDK 25 by default. Existing
 environment values take precedence.
 
-REA 6.9.0 requires Node.js `^22.23.4 || ^24.22.1 || >=26.12.1`.
+REA 7.0.0 requires Node.js `^22.23.4 || ^24.22.1 || >=26.12.1`.
 
 `ghidra@12.1` provides Ghidra 12.1.4 and is keg-only, so it can coexist with
 the current `ghidra` formula. Homebrew uses this tap's bottles when a matching
@@ -39,6 +41,33 @@ brew install kurefm/tap/wps365-cli
 
 Installs the official prebuilt binary for macOS or Linux on ARM64 or x86_64,
 with SHA-256 verification. Use `brew upgrade kurefm/tap/wps365-cli` for updates.
+
+## NeMo-Speech.cpp
+
+```sh
+brew install kurefm/tap/nemo-speech
+nemo-speech model list
+nemo-speech transcribe /path/to/audio.wav
+```
+
+Installs the official 0.3.0 CLI with its bundled libraries and resources.
+Apple Silicon uses Metal acceleration; Intel macOS and ARM64/x86_64 Linux use
+the CPU build. Requires macOS 13.3 or later, or Linux with glibc 2.31 or later.
+This formula does not include CUDA or Vulkan builds.
+
+Models are downloaded separately on first use and remain in the user's cache
+when the formula is uninstalled. Use `nemo-speech doctor` to inspect available
+features and devices, and `brew upgrade kurefm/tap/nemo-speech` for updates.
+
+## CPA Usage Keeper
+
+Install `kurefm/tap/cpa-usage-keeper` on Apple Silicon or Intel macOS. In
+`$(brew --prefix)/etc/cpa-usage-keeper.env`, set `CPA_BASE_URL` and
+`CPA_MANAGEMENT_KEY`. Set `LOGIN_PASSWORD` if authentication is enabled (the default).
+
+```sh
+brew services start kurefm/tap/cpa-usage-keeper
+```
 
 ## Building and publishing bottles
 
